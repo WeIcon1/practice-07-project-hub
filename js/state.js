@@ -1,6 +1,6 @@
 export const statuses = ['new', 'in_progress', 'done'];
 export const state = {
-  projects: [], query: '', filter: 'all',
+  projects: [], query: '', filter: 'all', sort: 'original',
   theme: null, phase: 'loading', warning: ''
 };
 
@@ -27,6 +27,8 @@ export function getVisibleProjects() {
     [project.title, project.description].some(text =>
       text.toLocaleLowerCase('ru').includes(query))
   );
+  if (state.sort === 'title') visible.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+  if (state.sort === 'progress') visible.sort((a, b) => b.progress - a.progress);
   return visible;
 }
 

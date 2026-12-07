@@ -25,11 +25,12 @@ export function render() {
     document.getElementById(id).textContent = ready ? count : '—';
   }
 
-  for (const id of ['query', 'filter', 'add', 'theme']) {
+  for (const id of ['query', 'filter', 'sort', 'add', 'theme']) {
     document.getElementById(id).disabled = !ready;
   }
   document.getElementById('query').value = state.query;
   document.getElementById('filter').value = state.filter;
+  document.getElementById('sort').value = state.sort;
   document.getElementById('retry').hidden = state.phase !== 'error';
   document.getElementById('reset').hidden = !(ready && !visible.length && filtered);
   list.setAttribute('aria-busy', String(state.phase === 'loading'));

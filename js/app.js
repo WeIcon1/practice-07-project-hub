@@ -51,7 +51,7 @@ function resetFilters() {
 }
 
 function bindEvents() {
-  for (const [id, event] of [['query', 'input'], ['filter', 'change']]) {
+  for (const [id, event] of [['query', 'input'], ['filter', 'change'], ['sort', 'change']]) {
     byId(id).addEventListener(event, ({target}) => {
       state[id] = target.value;
       render();
